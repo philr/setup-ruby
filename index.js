@@ -199,12 +199,20 @@ function envPreInstall(platform, engine) {
       const javaHome = ENV['JAVA_HOME_8_X64'] || ENV['JAVA_HOME_11_X64'] || ENV['JAVA_HOME_11_arm64']
       if (javaHome) setJavaHome(javaHome)
     }
+
+    // Increase the Java heap size from the default.
+    setJavaOpts('-Xmx4096m')
   }
 }
 
 function setJavaHome(javaHome) {
   core.info(`Setting JAVA_HOME=${javaHome}`)
   core.exportVariable('JAVA_HOME', javaHome)
+}
+
+function setJavaOpts(javaOpts) {
+  core.info(`Setting JAVA_OPTS=${javaOpts}`)
+  core.exportVariable('JAVA_OPTS', javaOpts)
 }
 
 function readBundledWithFromGemfileLock(lockFile) {
