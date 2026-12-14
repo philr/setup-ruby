@@ -1,34 +1,34 @@
-export const id = 347;
-export const ids = [347];
-export const modules = {
+export const __webpack_esm_id__ = 347;
+export const __webpack_esm_ids__ = [347];
+export const __webpack_esm_modules__ = {
 
-/***/ 9347:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 9347
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
-// ESM COMPAT FLAG
-__webpack_require__.r(__webpack_exports__);
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
   getAvailableVersions: () => (/* binding */ getAvailableVersions),
   install: () => (/* binding */ install)
 });
+// ESM COMPAT FLAG
+__webpack_require__.r(__webpack_exports__);
 
 // EXTERNAL MODULE: external "node:os"
-var external_node_os_ = __webpack_require__(8161);
+var external_node_os_ = __webpack_require__(6674);
 // EXTERNAL MODULE: external "node:fs"
-var external_node_fs_ = __webpack_require__(3024);
+var external_node_fs_ = __webpack_require__(9627);
 // EXTERNAL MODULE: external "node:path"
-var external_node_path_ = __webpack_require__(6760);
-// EXTERNAL MODULE: ./node_modules/@actions/exec/lib/exec.js + 2 modules
-var exec = __webpack_require__(5260);
+var external_node_path_ = __webpack_require__(5663);
+// EXTERNAL MODULE: ./node_modules/@actions/exec/lib/exec.js + 3 modules
+var exec = __webpack_require__(4209);
 // EXTERNAL MODULE: ./node_modules/@actions/io/lib/io.js
 var io = __webpack_require__(8701);
 // EXTERNAL MODULE: ./node_modules/@actions/tool-cache/lib/tool-cache.js + 2 modules
 var tool_cache = __webpack_require__(9805);
-// EXTERNAL MODULE: ./common.js
-var common = __webpack_require__(9042);
-;// CONCATENATED MODULE: ./ruby-builder-versions.js
+// EXTERNAL MODULE: ./common.js + 1 modules
+var common = __webpack_require__(2445);
+;// ./ruby-builder-versions.js
 function getVersions(platform) {
   const versions = {
     "ruby": [
@@ -47,7 +47,7 @@ function getVersions(platform) {
   return versions
 }
 
-;// CONCATENATED MODULE: ./ruby-builder.js
+;// ./ruby-builder.js
 
 
 
@@ -79,13 +79,13 @@ async function install(platform, engine, architecture, version) {
       rubyPrefix = common/* getToolCacheRubyPrefix */.X9(platform, 'x64', version)
     }
   } else if (windows) {
-    rubyPrefix = external_node_path_.join(`${common/* drive */.rU}:`, `${engine}-${version}`)
+    rubyPrefix = external_node_path_["default"].join(`${common/* drive */.rU}:`, `${engine}-${version}`)
   } else {
-    rubyPrefix = external_node_path_.join(external_node_os_.homedir(), '.rubies', `${engine}-${version}`)
+    rubyPrefix = external_node_path_["default"].join(external_node_os_["default"].homedir(), '.rubies', `${engine}-${version}`)
   }
 
   // Set the PATH now, so the MSYS2 'tar' is in Path on Windows
-  common/* setupPath */.RY([external_node_path_.join(rubyPrefix, 'bin')])
+  common/* setupPath */.RY([external_node_path_["default"].join(rubyPrefix, 'bin')])
 
   if (!inToolCache) {
     await downloadAndExtract(platform, engine, version, rubyPrefix);
@@ -95,10 +95,10 @@ async function install(platform, engine, architecture, version) {
 }
 
 async function downloadAndExtract(platform, engine, version, rubyPrefix) {
-  const parentDir = external_node_path_.dirname(rubyPrefix)
+  const parentDir = external_node_path_["default"].dirname(rubyPrefix)
 
   await io/* rmRF */.Yz(rubyPrefix)
-  if (!(external_node_fs_.existsSync(parentDir) && external_node_fs_.statSync(parentDir).isDirectory())) {
+  if (!(external_node_fs_["default"].existsSync(parentDir) && external_node_fs_["default"].statSync(parentDir).isDirectory())) {
     await io/* mkdirP */.U$(parentDir)
   }
 
@@ -127,7 +127,7 @@ function getDownloadURL(platform, engine, version) {
   if (platform.startsWith('windows-')) {
     builderPlatform = 'windows-latest'
   } else if (platform.startsWith('macos-')) {
-    const arch = external_node_os_.arch()
+    const arch = external_node_os_["default"].arch()
     switch (arch) {
       case 'arm64':
         builderPlatform = 'macos-14-arm64'
@@ -150,6 +150,6 @@ function getLatestHeadBuildURL(platform, engine, version) {
 }
 
 
-/***/ })
+/***/ }
 
 };

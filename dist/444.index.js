@@ -1,12 +1,11 @@
-export const id = 491;
-export const ids = [491];
-export const modules = {
+import { default as __WEBPACK_EXTERNAL_MODULE_node_child_process_7aa195c7_default__ } from "node:child_process";
+export const __webpack_esm_id__ = 444;
+export const __webpack_esm_ids__ = [444];
+export const __webpack_esm_modules__ = {
 
-/***/ 491:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 444
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
-// ESM COMPAT FLAG
-__webpack_require__.r(__webpack_exports__);
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -15,24 +14,26 @@ __webpack_require__.d(__webpack_exports__, {
   install: () => (/* binding */ install),
   installJRubyTools: () => (/* binding */ installJRubyTools)
 });
+// ESM COMPAT FLAG
+__webpack_require__.r(__webpack_exports__);
 
 // EXTERNAL MODULE: external "node:fs"
-var external_node_fs_ = __webpack_require__(3024);
+var external_node_fs_ = __webpack_require__(9627);
 // EXTERNAL MODULE: external "node:path"
-var external_node_path_ = __webpack_require__(6760);
-// EXTERNAL MODULE: external "node:child_process"
-var external_node_child_process_ = __webpack_require__(1421);
+var external_node_path_ = __webpack_require__(5663);
+;// external "node:child_process"
+
 // EXTERNAL MODULE: ./node_modules/@actions/core/lib/core.js + 7 modules
 var core = __webpack_require__(3838);
-// EXTERNAL MODULE: ./node_modules/@actions/exec/lib/exec.js + 2 modules
-var exec = __webpack_require__(5260);
+// EXTERNAL MODULE: ./node_modules/@actions/exec/lib/exec.js + 3 modules
+var exec = __webpack_require__(4209);
 // EXTERNAL MODULE: ./node_modules/@actions/io/lib/io.js
 var io = __webpack_require__(8701);
 // EXTERNAL MODULE: ./node_modules/@actions/tool-cache/lib/tool-cache.js + 2 modules
 var tool_cache = __webpack_require__(9805);
-// EXTERNAL MODULE: ./common.js
-var common = __webpack_require__(9042);
-;// CONCATENATED MODULE: ./windows-versions.js
+// EXTERNAL MODULE: ./common.js + 1 modules
+var common = __webpack_require__(2445);
+;// ./windows-versions.js
 const windows_versions_versions = {
   "x86": {
     "2.0.0": "https://github.com/oneclick/rubyinstaller/releases/download/ruby-2.0.0-p648/ruby-2.0.0-p648-i386-mingw32.7z",
@@ -43,7 +44,7 @@ const windows_versions_versions = {
   }
 }
 
-;// CONCATENATED MODULE: ./windows.js
+;// ./windows.js
 // Most of this logic is from
 // https://github.com/MSP-Greg/actions-ruby/blob/master/lib/main.js
 
@@ -69,7 +70,7 @@ const certFile = [
   'C:\\Program Files\\Git\\ucrt64\\etc\\ssl\\cert.pem',
   'C:\\Program Files\\Git\\mingw64\\etc\\ssl\\cert.pem',
   'C:\\Program Files\\Git\\mingw64\\ssl\\cert.pem',
-].find(file => external_node_fs_.existsSync(file))
+].find(file => external_node_fs_["default"].existsSync(file))
 if (certFile === undefined) {
   throw new Error("Cannot find Git's cert file")
 }
@@ -151,7 +152,7 @@ async function install(platform, engine, architecture, version) {
   }
 
   const ridk = `${rubyPrefix}\\bin\\ridk.cmd`
-  if (external_node_fs_.existsSync(ridk)) {
+  if (external_node_fs_["default"].existsSync(ridk)) {
     await common/* measure */.xP('Adding ridk env variables', async () => addRidkEnv(ridk))
   }
 
@@ -205,7 +206,7 @@ async function installMSYS2Tools() {
 
   // need to remove all directories, since they may indicate old packages are installed,
   // otherwise, error of "error: duplicated database entry"
-  external_node_fs_.rmSync(`${msys2BasePath}\\var\\lib\\pacman\\local`, { recursive: true, force: true })
+  external_node_fs_["default"].rmSync(`${msys2BasePath}\\var\\lib\\pacman\\local`, { recursive: true, force: true })
 
   await common/* measure */.xP(`Extracting  msys2 build tools`, async () =>
     exec/* exec */.m('7z', ['x', downloadPath, '-aoa', '-bd', `-o${msys2BasePath}`], { silent: true }))
@@ -231,7 +232,7 @@ async function installVCPkg() {
 }
 
 async function downloadAndExtract(engine, version, url, base, rubyPrefix) {
-  const parentDir = external_node_path_.dirname(rubyPrefix)
+  const parentDir = external_node_path_["default"].dirname(rubyPrefix)
 
   const downloadPath = await common/* measure */.xP('Downloading Ruby', async () => {
     console.log(url)
@@ -241,8 +242,8 @@ async function downloadAndExtract(engine, version, url, base, rubyPrefix) {
   await common/* measure */.xP('Extracting Ruby', async () =>
     exec/* exec */.m('7z', ['x', downloadPath, '-bd', `-xr!${base}\\share\\doc`, `-o${parentDir}`], { silent: true }))
 
-  if (base !== external_node_path_.basename(rubyPrefix)) {
-    await io.mv(external_node_path_.join(parentDir, base), rubyPrefix)
+  if (base !== external_node_path_["default"].basename(rubyPrefix)) {
+    await io.mv(external_node_path_["default"].join(parentDir, base), rubyPrefix)
   }
 
   if (common/* shouldUseToolCache */.NR(engine, version)) {
@@ -285,25 +286,25 @@ async function setupMSWin() {
 
   // Pre-installed OpenSSL use C:\Program Files\Common Files\SSL
   const certsDir = 'C:\\Program Files\\Common Files\\SSL\\certs'
-  if (!external_node_fs_.existsSync(certsDir)) {
-    external_node_fs_.mkdirSync(certsDir, { recursive: true })
+  if (!external_node_fs_["default"].existsSync(certsDir)) {
+    external_node_fs_["default"].mkdirSync(certsDir, { recursive: true })
   }
 
   // cert.pem location is hard-coded by OpenSSL msvc builds
   let cert = 'C:\\Program Files\\Common Files\\SSL\\cert.pem'
-  if (!external_node_fs_.existsSync(cert)) {
-    external_node_fs_.copyFileSync(certFile, cert)
+  if (!external_node_fs_["default"].existsSync(cert)) {
+    external_node_fs_["default"].copyFileSync(certFile, cert)
   }
 
     // vcpkg openssl uses packages\openssl_x64-windows\certs
     certsDir = `${vcPkgBasePath}\\packages\\openssl_x64-windows\\certs`
-    if (!external_node_fs_.existsSync(certsDir)) {
-      external_node_fs_.mkdirSync(certsDir, { recursive: true })
+    if (!external_node_fs_["default"].existsSync(certsDir)) {
+      external_node_fs_["default"].mkdirSync(certsDir, { recursive: true })
     }
 
     // vcpkg openssl uses packages\openssl_x64-windows\cert.pem
     cert = `${vcPkgBasePath}\\packages\\openssl_x64-windows\\cert.pem`
-    external_node_fs_.copyFileSync(certFile, cert)
+    external_node_fs_["default"].copyFileSync(certFile, cert)
 
   return await common/* measure */.xP('Setting up MSVC environment', async () => addVCVARSEnv())
 }
@@ -314,9 +315,9 @@ async function setupMSWin() {
  *   this assumes a single Visual Studio version being available in the Windows images */
 function addVCVARSEnv() {
   let cmd = 'vswhere -latest -property installationPath'
-  let vcVars = `${external_node_child_process_.execSync(cmd).toString().trim()}\\VC\\Auxiliary\\Build\\vcvars64.bat`
+  let vcVars = `${__WEBPACK_EXTERNAL_MODULE_node_child_process_7aa195c7_default__.execSync(cmd).toString().trim()}\\VC\\Auxiliary\\Build\\vcvars64.bat`
 
-  if (!external_node_fs_.existsSync(vcVars)) {
+  if (!external_node_fs_["default"].existsSync(vcVars)) {
     throw new Error(`Missing vcVars file: ${vcVars}`)
   }
   core/* exportVariable */.dN('VCVARS', vcVars)
@@ -324,7 +325,7 @@ function addVCVARSEnv() {
   cmd = `cmd.exe /c ""${vcVars}" && set"`
 
   let newEnv = new Map()
-  let newSet = external_node_child_process_.execSync(cmd).toString().trim().split(/\r?\n/)
+  let newSet = __WEBPACK_EXTERNAL_MODULE_node_child_process_7aa195c7_default__.execSync(cmd).toString().trim().split(/\r?\n/)
   newSet = newSet.filter(line => /\S=\S/.test(line))
   newSet.forEach(s => {
     let [k,v] = common/* partition */.jB(s, '=')
@@ -335,8 +336,8 @@ function addVCVARSEnv() {
   for (let [k, v] of newEnv) {
     if (process.env[k] !== v) {
       if (/^Path$/i.test(k)) {
-        const newPathStr = v.replace(`${external_node_path_.delimiter}${process.env['Path']}`, '')
-        newPathEntries = newPathStr.split(external_node_path_.delimiter)
+        const newPathStr = v.replace(`${external_node_path_["default"].delimiter}${process.env['Path']}`, '')
+        newPathEntries = newPathStr.split(external_node_path_["default"].delimiter)
       } else {
         core/* exportVariable */.dN(k, v)
       }
@@ -349,10 +350,10 @@ function addVCVARSEnv() {
 function renameSystem32Dlls() {
   const sys32 = 'C:\\Windows\\System32\\'
   const badFiles = [`${sys32}libcrypto-1_1-x64.dll`, `${sys32}libssl-1_1-x64.dll`]
-  const existing = badFiles.filter((dll) => external_node_fs_.existsSync(dll))
+  const existing = badFiles.filter((dll) => external_node_fs_["default"].existsSync(dll))
   if (existing.length > 0) {
     console.log(`Renaming ${existing.join(' and ')} to avoid dll resolution conflicts on Ruby <= 2.4`)
-    existing.forEach(dll => external_node_fs_.renameSync(dll, `${dll}_`))
+    existing.forEach(dll => external_node_fs_["default"].renameSync(dll, `${dll}_`))
   }
 }
 
@@ -360,7 +361,7 @@ function renameSystem32Dlls() {
 function addRidkEnv(ridk) {
   let newEnv = new Map()
   let cmd = `cmd.exe /c "${ridk} enable && set"`
-  let newSet = external_node_child_process_.execSync(cmd).toString().trim().split(/\r?\n/)
+  let newSet = __WEBPACK_EXTERNAL_MODULE_node_child_process_7aa195c7_default__.execSync(cmd).toString().trim().split(/\r?\n/)
   newSet = newSet.filter(line => /^\S+=\S+/.test(line))
   newSet.forEach(s => {
     let [k, v] = common/* partition */.jB(s, '=')
@@ -377,6 +378,6 @@ function addRidkEnv(ridk) {
   }
 }
 
-/***/ })
+/***/ }
 
 };
